@@ -1,0 +1,540 @@
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================
+   ZZAYANVERSE — IMMERSIVE MUSEUM EXPERIENCE
+========================================= */
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto !important;
+  scroll-padding-top: 0;
+  background: #080b16;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #080b16;
+  color: #e8e4dc;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+:root {
+  --museum-bg: #080b16;
+  --museum-blue: #426eff;
+  --museum-blue-light: #7896ff;
+  --museum-deep-blue: #17264a;
+  --museum-white: #ffffff;
+  --museum-text: #e8e4dc;
+  --museum-muted: #aab8d8;
+  --museum-border: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   FIXED 3D SCENE
+========================================= */
+
+.museum-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.museum-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =========================================
+   ATMOSPHERIC OVERLAYS
+========================================= */
+
+.museum-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 15%,
+      rgba(5, 8, 20, 0.2) 55%,
+      rgba(5, 8, 20, 0.8) 100%
+    );
+}
+
+.museum-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(35, 87, 180, 0.09),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 11, 22, 0.12),
+      transparent 45%,
+      rgba(8, 11, 22, 0.4)
+    );
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.museum-navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 82px;
+  padding: 0 7%;
+
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(8, 11, 22, 0.88),
+      rgba(8, 11, 22, 0.05)
+    );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(10px);
+}
+
+.museum-brand {
+  color: #f5f7ff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.museum-brand span {
+  color: #438dff;
+}
+
+.museum-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.museum-nav-links a {
+  color: #a4b3d2;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.museum-nav-links a:hover {
+  color: #83adff;
+}
+
+.museum-nav-links .museum-nav-contact {
+  padding: 12px 17px;
+  border: 1px solid rgba(67, 141, 255, 0.4);
+  color: #dce8ff;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.museum-nav-links .museum-nav-contact:hover {
+  background: rgba(67, 141, 255, 0.15);
+  border-color: rgba(67, 141, 255, 0.8);
+}
+
+/* =========================================
+   GALLERY LAYOUT
+========================================= */
+
+.museum-gallery {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.museum-panel {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  padding: 100px 7% 80px;
+}
+
+.museum-content {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  min-height: 100%;
+
+  will-change: transform, opacity;
+}
+
+/* Existing component dimensions */
+
+.museum-content > .zz-hero,
+.museum-content > .room {
+  width: 100%;
+  min-height: 100svh;
+}
+
+/* =========================================
+   IMPORTANT: TRANSPARENT SECTION BACKGROUNDS
+
+   The 3D canvas is fixed behind the content.
+   Old solid section backgrounds would hide it.
+========================================= */
+
+.museum-gallery .room,
+.museum-gallery .room.about,
+.museum-gallery .room.projects,
+.museum-gallery .room.skills,
+.museum-gallery .room.contact {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Keep section wrappers transparent too */
+
+.museum-panel,
+.museum-content {
+  background-color: transparent;
+}
+
+/* =========================================
+   SECTION METADATA
+========================================= */
+
+.museum-section-label {
+  position: absolute;
+  top: 112px;
+  left: 7%;
+
+  z-index: 8;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: #8193b2;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+
+  pointer-events: none;
+}
+
+.museum-section-label > span:first-child {
+  color: #438dff;
+}
+
+.museum-label-line {
+  width: 35px;
+  height: 1px;
+  background: rgba(67, 141, 255, 0.65);
+}
+
+.museum-section-footer {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 25px;
+
+  z-index: 8;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #667792;
+  font-size: 8px;
+  letter-spacing: 2px;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   ALTERNATING CONTENT POSITIONS
+========================================= */
+
+/* Hero — LEFT */
+
+.museum-panel-hero .zz-hero {
+  justify-content: flex-start;
+}
+
+.museum-panel-hero .zz-hero-content {
+  margin-right: auto;
+}
+
+/* About — RIGHT */
+
+.museum-panel[data-side="right"] .about-content {
+  left: auto;
+  right: 12%;
+  text-align: left;
+}
+
+/* Projects — LEFT */
+
+.museum-panel[data-side="left"] .projects-content {
+  left: 12%;
+  right: auto;
+  width: min(800px, 76%);
+}
+
+/* Skills — RIGHT */
+
+.museum-panel[data-side="right"] .skills-content {
+  left: auto;
+  right: 12%;
+  width: min(850px, 76%);
+}
+
+/* Contact — LEFT */
+
+.museum-panel-contact .contact-content {
+  left: 12%;
+  right: auto;
+}
+
+/* =========================================
+   SECTION BACKGROUND ATMOSPHERE
+========================================= */
+
+.museum-panel:not(.museum-panel-hero) {
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(16, 47, 94, 0.13),
+      transparent 70%
+    );
+}
+
+/* Subtle section dividers */
+
+.museum-panel:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 7%;
+  right: 7%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(105, 151, 230, 0.2),
+      transparent
+    );
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.museum-main-footer {
+  position: relative;
+  z-index: 5;
+
+  min-height: 100px;
+  padding: 25px 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(8, 11, 22, 0.9);
+  backdrop-filter: blur(15px);
+}
+
+.museum-main-footer > span,
+.museum-main-footer > a:last-child {
+  color: #8291a9;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.museum-main-footer > a:last-child:hover {
+  color: #83adff;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  color: #ffffff;
+  background: rgba(67, 141, 255, 0.45);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(67, 141, 255, 0.4);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(67, 141, 255, 0.75);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .museum-navigation {
+    height: 70px;
+    padding: 0 6%;
+  }
+
+  .museum-brand {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .museum-nav-links {
+    gap: 13px;
+  }
+
+  .museum-nav-links a {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .museum-nav-links a:nth-child(1),
+  .museum-nav-links a:nth-child(3) {
+    display: none;
+  }
+
+  .museum-nav-links .museum-nav-contact {
+    padding: 9px 10px;
+  }
+
+  .museum-panel {
+    min-height: 100svh;
+    padding: 85px 6% 65px;
+  }
+
+  .museum-content > .zz-hero,
+  .museum-content > .room {
+    min-height: 100svh;
+  }
+
+  .museum-section-label {
+    top: 92px;
+    left: 6%;
+    font-size: 8px;
+    gap: 9px;
+  }
+
+  .museum-section-footer {
+    left: 6%;
+    right: 6%;
+    bottom: 17px;
+    font-size: 7px;
+  }
+
+  /* Prevent content from being clipped */
+
+  .museum-panel {
+    overflow: hidden;
+  }
+
+  /* Center content on mobile */
+
+  .museum-panel[data-side] .about-content,
+  .museum-panel[data-side] .projects-content,
+  .museum-panel[data-side] .skills-content,
+  .museum-panel[data-side] .contact-content {
+    left: 6%;
+    right: 6%;
+    width: auto;
+  }
+
+  .museum-panel .zz-hero {
+    padding-left: 2%;
+    padding-right: 2%;
+  }
+
+  .museum-panel .zz-hero-content {
+    width: 100%;
+  }
+
+  .museum-main-footer {
+    padding: 25px 6%;
+    flex-wrap: wrap;
+  }
+
+  .museum-main-footer > span {
+    display: none;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-content {
+    will-change: auto;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

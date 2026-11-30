@@ -1,0 +1,13 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(256, 120)" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+  
+  <!-- hook -->
+  <path d="M 256 218 L 256 180 C 256 158 238 148 225 156 C 211 164 211 184 225 191" fill="none"/>
+  <!-- full triangle body -->
+  <path d="M 256 218 L 104 316 L 408 316 L 256 218" fill="none"/>
+  </g>
+  <text x="512" y="760" text-anchor="middle" font-family="DejaVu Sans Mono" font-weight="bold"
+        font-size="128" fill="#000000" letter-spacing="14">FYNSHITS</text>
+  <text x="512" y="836" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="36"
+        fill="#555555" letter-spacing="18">WEAR LOUD.</text>
+</svg>
