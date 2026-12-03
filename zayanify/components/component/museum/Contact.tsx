@@ -20,7 +20,7 @@ const socialLinks = [
   {
     name: "LinkedIn",
     username: "Connect professionally",
-    href: "www.linkedin.com/in/zayan-waris-6b31593a9",
+    href: "https://www.linkedin.com/in/zayan-waris-6b31593a9",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
   },
 ];

@@ -14,6 +14,20 @@ import Statue from "./Statue";
 import LoadingScreen from "./LoadingScreen";
 import { getMuseumStatueX } from "./museum-progrss";
 
+/* =========================================
+   MATERIAL
+========================================= */
+
+const bronzeMaterial = new THREE.MeshStandardMaterial({
+  color: "#B08D57",
+  metalness: 0.8,
+  roughness: 0.24,
+  envMapIntensity: 1.5,
+});
+
+/* =========================================
+   HALO RING
+========================================= */
 
 function HaloRing() {
   const haloRef = useRef<THREE.Group>(null);
@@ -21,10 +35,8 @@ function HaloRing() {
   useFrame((state, delta) => {
     if (!haloRef.current) return;
 
-    // Smooth continuous rotation
     haloRef.current.rotation.y += delta * 0.65;
 
-    // Gentle floating
     haloRef.current.position.y =
       2.4 + Math.sin(state.clock.elapsedTime * 1.5) * 0.035;
   });
@@ -45,7 +57,7 @@ function HaloRing() {
         />
       </mesh>
 
-      {/* Soft outer white glow */}
+      {/* Outer glow */}
       <mesh rotation={[Math.PI / 2.5, 0, 0]}>
         <torusGeometry args={[0.85, 0.09, 24, 128]} />
         <meshBasicMaterial
@@ -69,7 +81,7 @@ function HaloRing() {
         />
       </mesh>
 
-      {/* Inner pure white highlight */}
+      {/* Inner highlight */}
       <mesh rotation={[Math.PI / 2.5, 0, 0]}>
         <torusGeometry args={[0.85, 0.009, 16, 128]} />
         <meshBasicMaterial
@@ -78,18 +90,98 @@ function HaloRing() {
         />
       </mesh>
 
-      {/* White illumination */}
       <pointLight
         color="#ffffff"
         intensity={15}
         distance={5}
         decay={2}
       />
+    </group>
+  );
+}
+
+/* =========================================
+   MUSEUM PEDESTAL
+========================================= */
+
+function MuseumPedestal() {
+  return (
+    <group position={[0, -1.65, 0]}>
+
+      {/* 1. Wide bottom foundation */}
+      <mesh position={[0, -0.32, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.8, 0.16, 3.8]} />
+        <primitive object={bronzeMaterial} attach="material" />
+      </mesh>
+
+      {/* 2. Lower decorative tier */}
+      <mesh position={[0, -0.19, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.65, 0.12, 3.65]} />
+        <meshStandardMaterial
+          color="#B08D57"
+          metalness={0.85}
+          roughness={0.22}
+          envMapIntensity={1.5}
+        />
+      </mesh>
+
+      {/* 3. Main pedestal body */}
+      <mesh position={[0, 0.025, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.3, 0.34, 3.3]} />
+        <primitive object={bronzeMaterial} attach="material" />
+      </mesh>
+
+      {/* 4. Upper decorative collar */}
+      <mesh position={[0, 0.24, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.52, 0.12, 3.52]} />
+        <meshStandardMaterial
+          color="#B08D57"
+          metalness={0.9}
+          roughness={0.18}
+          envMapIntensity={1.8}
+        />
+      </mesh>
+
+      {/* 5. Polished gold top border */}
+      <mesh position={[0, 0.32, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.72, 0.06, 3.72]} />
+        <meshStandardMaterial
+          color="#B08D57"
+          metalness={0.95}
+          roughness={0.12}
+          envMapIntensity={2}
+        />
+      </mesh>
+
+      {/* 6. Shiny top surface */}
+      <mesh position={[0, 0.36, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.62, 0.025, 3.62]} />
+        <meshStandardMaterial
+          color="#B08D57"
+          metalness={0.95}
+          roughness={0.1}
+          envMapIntensity={2}
+        />
+      </mesh>
+
+      {/* 7. Fine metallic details */}
+      <mesh position={[0, -0.255, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.67, 0.018, 3.67]} />
+        <primitive object={bronzeMaterial} attach="material" />
+      </mesh>
+
+      <mesh position={[0, 0.17, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.36, 0.018, 3.36]} />
+        <primitive object={bronzeMaterial} attach="material" />
+      </mesh>
 
     </group>
   );
 }
 
+/* =========================================
+   STATUE CONTROLLER
+========================================= */
 
 function StatueController() {
   const group = useRef<THREE.Group>(null);
@@ -98,17 +190,15 @@ function StatueController() {
   useFrame((state, delta) => {
     if (!group.current) return;
 
-    // Read the exact X position animated by GSAP.
     const targetX = getMuseumStatueX();
 
-    // Responsive horizontal positioning.
     const mobile = size.width < 768;
     const mobileFactor = mobile ? 0.42 : 1;
 
-    // Direct synchronization with the GSAP timeline.
+    // GSAP synchronized horizontal movement
     group.current.position.x = targetX * mobileFactor;
 
-    // Subtle cinematic floating.
+    // Subtle cinematic floating
     const floatingY =
       Math.sin(state.clock.elapsedTime * 0.8) * 0.045;
 
@@ -119,7 +209,7 @@ function StatueController() {
       delta
     );
 
-    // Slight rotation based on statue position.
+    // Slight rotation based on movement
     const targetRotation = targetX > 0 ? 0.12 : -0.12;
 
     group.current.rotation.y = THREE.MathUtils.damp(
@@ -129,7 +219,7 @@ function StatueController() {
       delta
     );
 
-    // Responsive scaling.
+    // Responsive scaling
     const targetScale = mobile ? 0.72 : 1;
 
     const scale = THREE.MathUtils.damp(
@@ -145,69 +235,28 @@ function StatueController() {
   return (
     <group ref={group} position={[3.2, 0, 0]}>
 
-
-      {/* Floating Glowing Halo */}
+      {/* Floating glowing halo */}
       <HaloRing />
 
-
-
-      {/* 3D Statue */}
+      {/* Statue and pedestal move together */}
       <Float
         speed={1}
         rotationIntensity={0.08}
         floatIntensity={0.12}
       >
-        <Suspense fallback={<LoadingScreen />}>
-          <Statue />
-        </Suspense>
+        <group>
+
+          {/* 3D Statue */}
+          <Suspense fallback={<LoadingScreen />}>
+            <Statue />
+          </Suspense>
+
+          {/* Existing bronze-gold pedestal */}
+          <MuseumPedestal />
+
+        </group>
       </Float>
 
-      {/* Luxury Metallic Pedestal */}
-      <group position={[0, -1.65, 0]}>
-        {/* Main pedestal */}
-        <mesh castShadow receiveShadow>
-          <boxGeometry args={[3.5, 0.62, 3.5]} />
-          <meshStandardMaterial
-            color="#111827"
-            metalness={0.85}
-            roughness={0.24}
-          />
-        </mesh>
-
-        {/* Gold top trim */}
-        <mesh position={[0, 0.32, 0]}>
-          <boxGeometry args={[3.56, 0.035, 3.56]} />
-          <meshStandardMaterial
-            color="#b69a72"
-            emissive="#80613b"
-            emissiveIntensity={0.8}
-            metalness={0.9}
-            roughness={0.2}
-          />
-        </mesh>
-
-        {/* Blue bottom light */}
-        <mesh position={[0, -0.31, 0]}>
-          <boxGeometry args={[3.56, 0.035, 3.56]} />
-          <meshStandardMaterial
-            color="#426eff"
-            emissive="#244cff"
-            emissiveIntensity={1.5}
-            metalness={0.8}
-            roughness={0.2}
-          />
-        </mesh>
-
-        {/* Top platform */}
-        <mesh position={[0, 0.34, 0]}>
-          <boxGeometry args={[3.7, 0.06, 3.7]} />
-          <meshStandardMaterial
-            color="#252b3a"
-            metalness={0.95}
-            roughness={0.18}
-          />
-        </mesh>
-      </group>
     </group>
   );
 }
@@ -220,7 +269,6 @@ function CameraController() {
   const target = useRef(new THREE.Vector3(0, 0.2, 0));
 
   useFrame(({ camera }, delta) => {
-    // Keep camera stable so statue movement is visible.
     camera.position.x = THREE.MathUtils.damp(
       camera.position.x,
       0,
@@ -304,7 +352,6 @@ function Gallery() {
         receiveShadow
       >
         <planeGeometry args={[100, 100]} />
-
         <meshStandardMaterial
           color="#090d19"
           metalness={0.55}
