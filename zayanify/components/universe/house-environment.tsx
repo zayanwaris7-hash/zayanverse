@@ -104,11 +104,11 @@ export function HouseEnvironment({ progressRef }: { progressRef: RefObject<numbe
       </group>
 
       <group position={[0, 0, -4.8]}>
-        <mesh position={[0, 1.5, 0]} castShadow receiveShadow>
+        <mesh position={[0, 1.5, -1]} castShadow receiveShadow>
           <boxGeometry args={[5.4, 3, 0.16]} />
           <meshStandardMaterial color="#c8c1b5" roughness={0.82} />
         </mesh>
-        <PivotDoor progressRef={progressRef} position={[-0.52, 0, 0.12]} openAt={0.94} />
+        <PivotDoor progressRef={progressRef} position={[-0.52, 0, -0.88]} openAt={0.94} />
         <mesh position={[0, 0.03, 0.24]} receiveShadow>
           <boxGeometry args={[5.4, 0.16, 3.8]} />
           <meshStandardMaterial color="#8d8172" roughness={0.9} />
@@ -132,20 +132,15 @@ export function HouseEnvironment({ progressRef }: { progressRef: RefObject<numbe
           <meshStandardMaterial color="#9a8c77" roughness={0.84} />
         </mesh>
 
-        <group position={[1.25, 1.25, 0.3]}>
-          <mesh position={[0, -0.92, 0]} castShadow>
-            <boxGeometry args={[1.8, 0.16, 0.8]} />
-            <meshStandardMaterial color="#24272a" metalness={0.72} roughness={0.26} />
+        <group position={[-1.75, 0.42, 1.25]}>
+          <mesh position={[0, 0, 0]} castShadow>
+            <boxGeometry args={[2.1, 0.38, 2.15]} />
+            <meshStandardMaterial color="#7d8790" roughness={0.82} />
           </mesh>
-          <mesh position={[0, 0.25, -0.1]} castShadow>
-            <boxGeometry args={[1.76, 1.08, 0.12]} />
-            <meshStandardMaterial color="#202225" metalness={0.78} roughness={0.24} />
+          <mesh position={[0, 0.28, 0]} castShadow>
+            <boxGeometry args={[2.18, 0.18, 2.22]} />
+            <meshStandardMaterial color="#d1c4ad" roughness={0.92} />
           </mesh>
-          <mesh position={[0, 0.25, -0.025]}>
-            <planeGeometry args={[1.62, 0.94]} />
-            <meshBasicMaterial color="#15191d" />
-          </mesh>
-          <pointLight position={[0, 0.2, 1]} intensity={1.15} distance={5} color="#dbeeff" />
         </group>
 
         <pointLight position={[0, 2.7, 2]} intensity={1.2} distance={8} color="#f1cf92" />

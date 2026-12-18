@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, Stars, useTexture } from "@react-three/drei";
-import { Suspense, useMemo, useRef, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { LahoreEnvironment } from "./lahore-environment";
 import { RegionalEnvironment } from "./regional-environment";
@@ -102,19 +102,29 @@ function Workstation({
 }) {
   const screenRef = useRef<THREE.Mesh>(null);
   const screenInteractiveRef = useRef<HTMLDivElement>(null);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [iframeUnavailable, setIframeUnavailable] = useState(false);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      if (!iframeLoaded) setIframeUnavailable(true);
+    }, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [iframeLoaded]);
+
   useFrame((state) => {
     if (screenRef.current) {
-      screenRef.current.position.z = 0.37 + Math.sin(state.clock.elapsedTime * 1.2) * 0.002;
+      screenRef.current.position.z = 0.072 + Math.sin(state.clock.elapsedTime * 1.2) * 0.001;
     }
     if (screenInteractiveRef.current) {
       screenInteractiveRef.current.style.opacity =
-        computerMode && progressRef.current > 0.94 ? "1" : "0";
+        computerMode && progressRef.current >= 0.97 ? "1" : "0";
       screenInteractiveRef.current.style.pointerEvents =
-        computerMode && progressRef.current > 0.94 ? "auto" : "none";
+        computerMode && progressRef.current >= 0.97 ? "auto" : "none";
     }
   });
   return (
-    <group position={[0, -1.1, 0]}>
+    <group>
       <mesh position={[0, -1.05, 0]} castShadow receiveShadow>
         <boxGeometry args={[6.4, 0.18, 2.15]} />
         <meshStandardMaterial color="#17191c" metalness={0.72} roughness={0.28} />
@@ -127,27 +137,43 @@ function Workstation({
         <boxGeometry args={[0.18, 2.05, 0.18]} />
         <meshStandardMaterial color="#24272a" metalness={0.8} roughness={0.25} />
       </mesh>
-      <mesh position={[0, 0.9, -0.05]} castShadow>
+      <mesh position={[0, 0.05, -0.05]} castShadow>
         <boxGeometry args={[4.7, 2.9, 0.18]} />
         <meshStandardMaterial color="#202225" metalness={0.82} roughness={0.22} />
       </mesh>
-      <mesh ref={screenRef} position={[0, 0.9, 0.07]}>
+      <mesh ref={screenRef} position={[0, 0.05, 0.07]}>
         <planeGeometry args={[4.38, 2.48]} />
-        <meshBasicMaterial color="#0a0d10" />
+        <meshBasicMaterial color="#164d68" toneMapped={false} />
       </mesh>
       <Html
         transform
-        position={[0, 0.9, 0.19]}
+        position={[0, 0.05, 0.19]}
         scale={0.01}
         distanceFactor={1}
         occlude={false}
         zIndexRange={[30, 0]}
       >
         <div ref={screenInteractiveRef} className="universe-monitor-screen">
+          {!iframeLoaded && (
+            <div className="universe-monitor-fallback" aria-live="polite">
+              {iframeUnavailable ? (
+                <>
+                  <span>Desktop unavailable</span>
+                  <a href="/desktop" target="_blank" rel="noreferrer">Open desktop</a>
+                </>
+              ) : (
+                <span>Loading desktop...</span>
+              )}
+            </div>
+          )}
           <iframe
             src="/desktop"
             title="ZayanVerse desktop"
             allow="clipboard-write"
+            onLoad={() => {
+              setIframeLoaded(true);
+              setIframeUnavailable(false);
+            }}
           />
         </div>
       </Html>
@@ -226,7 +252,7 @@ function cameraForProgress(progress: number) {
     position: new THREE.Vector3(
       0,
       THREE.MathUtils.lerp(1.32, 1.45, smoothstep(t)),
-      THREE.MathUtils.lerp(0.15, -3.55, smoothstep(t)),
+      THREE.MathUtils.lerp(0.15, -0.8, smoothstep(t)),
     ),
     distanceTarget: 1,
   };
@@ -268,13 +294,16 @@ function CameraRig({
       }
     }
     let lookZ = 0;
-    const lookY = THREE.MathUtils.lerp(0, 1.35, progress < 0.82 ? smoothstep((progress - 0.58) / 0.24) : 1);
+    const lookY =
+      progress >= 0.94
+        ? THREE.MathUtils.lerp(1.35, 1.1, smoothstep((progress - 0.94) / 0.06))
+        : THREE.MathUtils.lerp(0, 1.35, progress < 0.82 ? smoothstep((progress - 0.58) / 0.24) : 1);
     if (progress >= 0.82 && progress < 0.88) {
       lookZ = THREE.MathUtils.lerp(0, -0.8, smoothstep((progress - 0.82) / 0.06));
     } else if (progress >= 0.88 && progress < 0.94) {
       lookZ = THREE.MathUtils.lerp(-0.8, -2.8, smoothstep((progress - 0.88) / 0.06));
     } else if (progress >= 0.94) {
-      lookZ = THREE.MathUtils.lerp(-2.8, -5.2, smoothstep((progress - 0.94) / 0.06));
+      lookZ = THREE.MathUtils.lerp(-2.8, -4.18, smoothstep((progress - 0.94) / 0.06));
     }
     const target = new THREE.Vector3(0, lookY, lookZ);
     camera.lookAt(target);
@@ -328,8 +357,7 @@ function UniverseWorld({
       );
     }
     if (workstation.current) {
-      const targetY = progressRef.current > 0.82 ? THREE.MathUtils.lerp(-8, 1.05, smoothstep((progressRef.current - 0.82) / 0.18)) : -8;
-      workstation.current.position.y = THREE.MathUtils.damp(workstation.current.position.y, targetY, 2.2, delta);
+      workstation.current.position.z = -4.25;
     }
   });
   return (
@@ -355,7 +383,7 @@ function UniverseWorld({
       <RegionalEnvironment progressRef={progressRef} />
       <LahoreEnvironment progressRef={progressRef} />
       <HouseEnvironment progressRef={progressRef} />
-      <group ref={workstation} position={[0, -8, -4.8]}>
+      <group ref={workstation} position={[0, 1.05, -4.25]}>
         <Workstation progressRef={progressRef} computerMode={computerMode} />
       </group>
     </>

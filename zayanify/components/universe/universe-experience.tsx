@@ -90,7 +90,7 @@ export function UniverseExperience() {
       }));
       const nextEntered = progress > 0.035;
       setEntered((current) => (current === nextEntered ? current : nextEntered));
-      setComputerAvailable((current) => (current === progress > 0.94 ? current : progress > 0.94));
+      setComputerAvailable((current) => (current === progress >= 0.97 ? current : progress >= 0.97));
 
       const nextLabel =
         progress < 0.34

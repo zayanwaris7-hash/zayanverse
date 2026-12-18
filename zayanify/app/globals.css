@@ -446,6 +446,7 @@ body:has(.universe-shell) {
 }
 
 .universe-monitor-screen {
+  position: relative;
   width: 438px;
   height: 248px;
   overflow: hidden;
@@ -456,10 +457,31 @@ body:has(.universe-shell) {
 }
 
 .universe-monitor-screen iframe {
+  position: relative;
+  z-index: 1;
   width: 438px;
   height: 248px;
   border: 0;
   background: #14110e;
+}
+
+.universe-monitor-fallback {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  background: #14110e;
+  color: #f4f1e8;
+  font: 12px/1.3 var(--font-jetbrains), monospace;
+  text-align: center;
+}
+
+.universe-monitor-fallback a {
+  color: #d9b66f;
+  text-decoration: underline;
+  pointer-events: auto;
 }
 
 .universe-fallback {
