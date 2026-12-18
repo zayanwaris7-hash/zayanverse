@@ -1,5 +1,5 @@
-import { ZayanOS } from "@/components/os/zayan-os";
+import { UniverseExperience } from "@/components/universe/universe-experience";
 
 export default function Home() {
-  return <ZayanOS />;
+  return <UniverseExperience />;
 }

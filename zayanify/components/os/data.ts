@@ -4,10 +4,21 @@ import {
   Mail,
   Cpu,
   User,
+  BriefcaseBusiness,
+  GraduationCap,
+  Code2,
   type LucideIcon,
 } from "lucide-react";
 
-export type AppId = "about" | "projects" | "skills" | "contact" | "resume";
+export type AppId =
+  | "about"
+  | "projects"
+  | "skills"
+  | "experience"
+  | "education"
+  | "github"
+  | "resume"
+  | "contact";
 
 export type AppDefinition = {
   id: AppId;
@@ -46,6 +57,33 @@ export const apps: AppDefinition[] = [
     icon: Cpu,
     width: 720,
     height: 540,
+  },
+  {
+    id: "experience",
+    title: "Experience",
+    fileName: "experience.txt",
+    blurb: "Professional work and contributions",
+    icon: BriefcaseBusiness,
+    width: 720,
+    height: 520,
+  },
+  {
+    id: "education",
+    title: "Education",
+    fileName: "education.txt",
+    blurb: "Academic and technical foundation",
+    icon: GraduationCap,
+    width: 620,
+    height: 480,
+  },
+  {
+    id: "github",
+    title: "GitHub",
+    fileName: "github.exe",
+    blurb: "Code and open-source work",
+    icon: Code2,
+    width: 640,
+    height: 520,
   },
   {
     id: "contact",

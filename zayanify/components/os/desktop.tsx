@@ -13,6 +13,9 @@ import { ProjectsApp } from "./apps/projects-app";
 import { SkillsApp } from "./apps/skills-app";
 import { ContactApp } from "./apps/contact-app";
 import { ResumeApp } from "./apps/resume-app";
+import { ExperienceApp } from "./apps/experience-app";
+import { EducationApp } from "./apps/education-app";
+import { GithubApp } from "./apps/github-app";
 
 function AppContent({ id, isMobile }: { id: AppId; isMobile: boolean }) {
   switch (id) {
@@ -26,6 +29,12 @@ function AppContent({ id, isMobile }: { id: AppId; isMobile: boolean }) {
       return <ContactApp />;
     case "resume":
       return <ResumeApp isMobile={isMobile} />;
+    case "experience":
+      return <ExperienceApp />;
+    case "education":
+      return <EducationApp />;
+    case "github":
+      return <GithubApp />;
   }
 }
 
